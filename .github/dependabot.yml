@@ -1,0 +1,57 @@
+version: 2
+updates:
+  # Library package. Minor and patch updates are grouped into a single weekly PR. Major updates
+  # are done manually when needed. React Native-aligned packages are upgraded as part of a
+  # coordinated React Native upgrade, so only their patch releases are proposed here.
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    open-pull-requests-limit: 1
+    cooldown:
+      default-days: 7
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'react-native'
+        update-types: ['version-update:semver-minor']
+      - dependency-name: '@react-native/*'
+        update-types: ['version-update:semver-minor']
+      - dependency-name: 'react'
+        update-types: ['version-update:semver-minor']
+      - dependency-name: '@types/react'
+        update-types: ['version-update:semver-minor']
+      # 0.x packages, where a minor release is a breaking release.
+      - dependency-name: 'react-native-builder-bob'
+        update-types: ['version-update:semver-minor']
+      - dependency-name: 'typedoc'
+        update-types: ['version-update:semver-minor']
+      - dependency-name: 'pod-install'
+        update-types: ['version-update:semver-minor']
+      # TypeScript does not follow semver: minor releases contain breaking changes, and the pinned
+      # compiler version determines the published declaration files.
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-minor']
+    groups:
+      npm-minor-patch:
+        update-types: ['minor', 'patch']
+
+  # The example app only receives security updates. Its dependency set follows the
+  # react-native-tvos template.
+  - package-ecosystem: 'npm'
+    directory: '/example'
+    schedule:
+      interval: 'weekly'
+    open-pull-requests-limit: 0
+
+  # Actions are pinned to major tags, so only major updates are proposed.
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'monthly'
+    open-pull-requests-limit: 1
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ['*']
