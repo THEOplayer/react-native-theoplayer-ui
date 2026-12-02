@@ -1,26 +1,24 @@
 version: 2
 updates:
-  # Library package. Minor and patch updates are grouped into a single weekly PR. Major updates
-  # are done manually when needed. React Native-aligned packages are upgraded as part of a
-  # coordinated React Native upgrade, so only their patch releases are proposed here.
+  # Library package. Minor and patch updates are grouped into one weekly PR, major updates into
+  # another. React Native-aligned packages are upgraded as part of a coordinated React Native
+  # upgrade, so only their patch releases are proposed here.
   - package-ecosystem: 'npm'
     directory: '/'
     schedule:
       interval: 'weekly'
-    open-pull-requests-limit: 1
+    open-pull-requests-limit: 2
     cooldown:
       default-days: 7
     ignore:
-      - dependency-name: '*'
-        update-types: ['version-update:semver-major']
       - dependency-name: 'react-native'
-        update-types: ['version-update:semver-minor']
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
       - dependency-name: '@react-native/*'
-        update-types: ['version-update:semver-minor']
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
       - dependency-name: 'react'
-        update-types: ['version-update:semver-minor']
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
       - dependency-name: '@types/react'
-        update-types: ['version-update:semver-minor']
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
       # 0.x packages, where a minor release is a breaking release.
       - dependency-name: 'react-native-builder-bob'
         update-types: ['version-update:semver-minor']
@@ -35,6 +33,8 @@ updates:
     groups:
       npm-minor-patch:
         update-types: ['minor', 'patch']
+      npm-major:
+        update-types: ['major']
 
   # The example app only receives security updates. Its dependency set follows the
   # react-native-tvos template.
