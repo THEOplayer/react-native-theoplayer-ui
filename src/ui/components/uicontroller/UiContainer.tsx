@@ -434,7 +434,7 @@ export const UiContainer = forwardRef<UiContainerRef, UiContainerProps>((props, 
 
         {/* The UI Container. */}
         {/* - Enable onTouchMove to make sure keeps visible while scrubbing the slider. */}
-        {/* - Enable tap/click to force-fully fade-in the UI. */}
+        {/* - Enable tap/click to force-fully fade-in the UI, unless taps are let through to the player (see onViewTap_). */}
         {/* - Disable tap/click when ad is in progress to allow clickThrough. */}
         <Animated.View
           style={[combinedUiContainerStyle, { opacity: fadeAnimation }]}

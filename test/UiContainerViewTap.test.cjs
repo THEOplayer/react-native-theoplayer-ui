@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { existsSync, readFileSync } = require('node:fs');
+const { readFileSync } = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
 const vm = require('node:vm');
@@ -123,7 +123,7 @@ function setup({ OS = 'web', viewTap = true } = {}) {
         setTimeout: () => 0,
         clearTimeout: () => {},
         require(name) {
-          if (name === '../../hooks/usePlayerViewTap' && existsSync(viewTapHookFile)) return run(viewTapHookFile);
+          if (name === '../../hooks/usePlayerViewTap') return run(viewTapHookFile);
           assert.ok(name in modules, `Unexpected dependency: ${name}`);
           return modules[name];
         },
