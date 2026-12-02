@@ -44,14 +44,17 @@ updates:
       interval: 'weekly'
     open-pull-requests-limit: 0
 
-  # Actions are pinned to major tags, so only major updates are proposed.
+  # Actions are pinned to commit SHAs with a version comment, which Dependabot updates together.
+  # Minor and patch updates are grouped into one monthly PR, major updates into another.
   - package-ecosystem: 'github-actions'
     directory: '/'
     schedule:
       interval: 'monthly'
-    open-pull-requests-limit: 1
+    open-pull-requests-limit: 2
     cooldown:
       default-days: 7
     groups:
-      github-actions:
-        patterns: ['*']
+      github-actions-minor-patch:
+        update-types: ['minor', 'patch']
+      github-actions-major:
+        update-types: ['major']
